@@ -49,3 +49,37 @@ while recommencer == "oui":
     ).strip().lower()
 
 print("\nFin du programme.")
+
+choix = ""
+
+while choix != "7":
+    print("========================================")
+    print("GESTION DES ETUDIANTS")
+    print("========================================")
+    print("1. Ajouter un étudiant")
+    print("2. Afficher les étudiants")
+    print("3. Rechercher un étudiant")
+    print("4. Enregistrer les notes")
+    print("5. Afficher le bulletin d'un étudiant")
+    print("6. Afficher les statistiques")
+    print("7. Quitter")
+    print("========================================")
+
+    choix = input("Votre choix : ")
+
+    if choix == "1":
+        print("Ajout d'un étudiant")
+    elif choix == "2":
+        print("Affichage des étudiants")
+    elif choix == "3":
+        print("Recherche d'un étudiant")
+    elif choix == "4":
+        print("Enregistrement des notes")
+    elif choix == "5":
+        print("Affichage du bulletin")
+    elif choix == "6":
+        print("Affichage des statistiques")
+    elif choix == "7":
+        print("Programme terminé.")
+    else:
+        print("Choix invalide.")
