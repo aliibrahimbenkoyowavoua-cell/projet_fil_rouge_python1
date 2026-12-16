@@ -1,24 +1,33 @@
- # 12) Notes d'un étudiant
+ # 13) Partie 7 - Générer le bulletin de notes
 
-notes = {}
+def generer_bulletin(matricule):
+    # Retrouver l'étudiant à partir du matricule
+    for etudiant in etudiants:
+        if etudiant["matricule"] == matricule:
+            notes = etudiant["notes"]
+            moyenne = sum(notes.values()) / len(notes)
+            decision = "ADMIS" if moyenne >= 10 else "AJOURNE"
 
-# a) Demander les trois notes + b) Vérifier 0 à 20
-for matiere in ["Python", "Mathématiques", "Anglais"]:
-    while True:
-        try:
-            note = float(input(f"Entrez la note de {matiere} (0 à 20) : "))
-            if 0 <= note <= 20:
-                break
-            else:
-                print("Erreur : la note doit être entre 0 et 20.")
-        except ValueError:
-            print("Erreur : entrez un nombre.")
+            # Affichage du bulletin
+            print("=" * 50)
+            print("BULLETIN DE NOTES".center(50))
+            print("=" * 50)
+            print(f"Matricule :  {etudiant['matricule']}")
+            print(f"Nom       :  {etudiant['nom']}")
+            print(f"Prénom    :  {etudiant['prenom']}")
+            print("-" * 50)
+            print(f"{'Matières':<30} {'Notes':>10}")
+            print("-" * 50)
+            for matiere, note in notes.items():
+                print(f"{matiere:<30} {note:>10}")
+            print("-" * 50)
+            print(f"{'Moyenne générale':<30} {moyenne:>10.2f}")
+            print(f"Décision : {decision}")
+            print("=" * 50)
+            return
 
-    # c) Stocker dans le dictionnaire
-    notes[matiere] = note
+    print("Matricule introuvable.")
 
-print("\nNotes enregistrées :", notes)
-
-# d) Calculer la moyenne
-moyenne = sum(notes.values()) / len(notes)
-print(f"Moyenne de l'étudiant : {moyenne:.2f} / 20")
+# Test de la fonction
+matricule_saisi = input("Entrez le matricule de l'étudiant : ")
+generer_bulletin(matricule_saisi)
